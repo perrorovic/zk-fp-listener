@@ -1,0 +1,14 @@
+[Unit]
+Description=ZK Fingerprint Listener
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/.../<working-directory>
+ExecStart=/.../venv/bin/python -u /.../listener.py --ip <device-ip>
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
